@@ -1,0 +1,8 @@
+{
+  "name": "THE LITTLE BOOK OF US – 10H17",
+  "description": "Tường kỷ niệm rực rỡ sắc màu của lớp 10H17: ảnh lớp, thư gửi bạn, lá bài Tarot, giai điệu, góp ý và lưu bút.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
