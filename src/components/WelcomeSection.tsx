@@ -37,7 +37,7 @@ export function WelcomeSection({ onExploreWall }: WelcomeSectionProps) {
       </h1>
       <p className="mt-0.5 text-base font-bold text-candy-ink">{WALL_META.subtitle}</p>
 
-      {/* Large dominant Polaroid illustration collage */}
+      {/* Large dominant Polaroid class photo */}
       <div className="relative mx-auto mt-5 w-full rounded-xl border-2 border-line bg-snow p-3 pb-4 polaroid-shadow tilt-left-xs">
         <WashiTape
           tone="candy"
@@ -50,9 +50,9 @@ export function WelcomeSection({ onExploreWall }: WelcomeSectionProps) {
         <div className="aspect-[4/3] overflow-hidden rounded-lg bg-paper">
           <img
             src={SCRAPBOOK_ARTWORK.welcomeCollage}
-            alt="Minh họa nhật ký học trò rực rỡ với ông mặt trời cười, đám mây pastel, máy bay giấy và hoa cúc của lớp 10H17"
+            alt="Ảnh tập thể lớp 10H17"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         </div>
         <div className="mt-3 flex items-center justify-between px-1">
@@ -68,15 +68,15 @@ export function WelcomeSection({ onExploreWall }: WelcomeSectionProps) {
             tone="mint"
             className="absolute -top-2.5 left-5 w-16 -rotate-2"
           />
-          <p className="text-balance text-sm font-medium leading-relaxed text-ink">
+          <p className="text-balance text-[13px] font-medium leading-5 text-ink sm:text-sm sm:leading-relaxed">
             {WALL_META.welcomeNote}
           </p>
         </div>
 
         <div className="paper-scrap relative flex items-center justify-center gap-2 border-2 border-mint-border bg-mint px-3.5 py-3 text-center sticky-note tilt-left-sm sm:col-span-2">
           <DaisyDoodle className="h-6 w-6 shrink-0" />
-          <span className="font-hand text-lg leading-tight text-mint-ink">
-            cuộn xuống xem tường nha!
+          <span className="font-hand text-base leading-snug text-mint-ink sm:text-lg sm:leading-tight">
+            Lướt xuống để xem nhen!
           </span>
         </div>
       </div>
