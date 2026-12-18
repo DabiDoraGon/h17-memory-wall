@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mail, MailOpen } from 'lucide-react';
 import { WALL_SECTION_MAP } from '../data/chapters';
-import { LETTER_CONTENT } from '../data/letter';
+import { RUSH_LETTER_CONTENT } from '../data/letter';
 import {
   DaisyDoodle,
   HeartSticker,
@@ -80,7 +80,7 @@ export function LetterView() {
               >
                 <DaisyDoodle className="h-4.5 w-4.5" />
                 <span className="text-[9px] font-extrabold tabular-nums text-ink">
-                  {LETTER_CONTENT.stampLabel}
+                  {RUSH_LETTER_CONTENT.stampLabel}
                 </span>
               </div>
 
@@ -93,10 +93,10 @@ export function LetterView() {
 
               <div className="pointer-events-none absolute inset-x-4 bottom-3 z-10 text-center">
                 <p className="font-hand text-xl text-ink">
-                  Gửi: {LETTER_CONTENT.recipientLabel}
+                  Gửi: {RUSH_LETTER_CONTENT.recipientLabel}
                 </p>
                 <p className="text-[11px] font-semibold text-ink-soft">
-                  Từ: {LETTER_CONTENT.senderLabel}
+                  Từ: {RUSH_LETTER_CONTENT.senderLabel}
                 </p>
               </div>
 
@@ -104,7 +104,7 @@ export function LetterView() {
                 type="button"
                 onClick={handleOpenEnvelope}
                 disabled={phase === 'opening'}
-                aria-label="Chạm vào sticker mặt cười để mở lá thư gửi 10H17"
+                aria-label="Chạm vào sticker mặt cười để mở lá thư gửi H17"
                 className={`absolute left-1/2 top-[48%] z-20 flex h-13 w-13 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-snow bg-butter shadow-md transition-transform hover:scale-110 ${
                   phase === 'opening' ? 'opacity-0' : 'opacity-100'
                 }`}
@@ -136,23 +136,23 @@ export function LetterView() {
           />
 
           <p className="border-b-2 border-dashed border-line-soft pb-2.5 text-xs font-semibold text-peach-ink">
-            {LETTER_CONTENT.placeholderNotice}
+            {RUSH_LETTER_CONTENT.placeholderNotice}
           </p>
 
           <div className="mt-3 flex items-center justify-between gap-2">
             <SparkleStar className="h-5 w-5 text-butter-ink" />
             <p className="font-hand text-base text-ink-soft">
-              {LETTER_CONTENT.datePlaceholder}
+              {RUSH_LETTER_CONTENT.datePlaceholder}
             </p>
           </div>
 
           <div className="mt-3 ruled-notebook">
             <h3 className="mb-[32px] font-display text-xl font-extrabold leading-[32px] text-ink">
-              {LETTER_CONTENT.salutation}
+              {RUSH_LETTER_CONTENT.salutation}
             </h3>
 
             <div className="space-y-[32px] text-sm font-medium text-ink-soft">
-              {LETTER_CONTENT.paragraphs.map((paragraph, index) => (
+              {RUSH_LETTER_CONTENT.paragraphs.map((paragraph, index) => (
                 <p key={index} className="leading-[32px]">
                   {paragraph}
                 </p>
@@ -162,10 +162,10 @@ export function LetterView() {
             <div className="mt-[32px] flex items-end justify-end gap-2 text-right">
               <div>
                 <p className="font-display text-sm font-bold leading-[32px] text-ink">
-                  {LETTER_CONTENT.closing}
+                  {RUSH_LETTER_CONTENT.closing}
                 </p>
                 <p className="font-hand text-xl leading-[32px] text-candy-ink">
-                  {LETTER_CONTENT.signaturePlaceholder}
+                  {RUSH_LETTER_CONTENT.signaturePlaceholder}
                 </p>
               </div>
               <HeartSticker className="mb-1.5 h-5 w-5 text-candy-ink" />
