@@ -1,23 +1,40 @@
 import type {
-  TarotDeckSlot,
-  TarotOrientationPreview,
+  TarotCard,
+  TarotOrientation,
   TarotSelectedCard,
   TarotSpreadMode,
 } from '../types/scrapbook';
 
 export function toggleTarotSelection(
   current: readonly TarotSelectedCard[],
-  deckSlotId: number,
+  cardId: string,
   spreadMode: TarotSpreadMode,
+  randomFn: () => number = Math.random,
 ): TarotSelectedCard[] {
-  const existingIndex = current.findIndex((item) => item.deckSlotId === deckSlotId);
+  const existingIndex = current.findIndex((item) => item.cardId === cardId);
   if (existingIndex !== -1) {
-    return current.filter((item) => item.deckSlotId !== deckSlotId);
+    return current.filter((item) => item.cardId !== cardId);
   }
   if (current.length >= spreadMode) {
     return [...current];
   }
-  return [...current, { deckSlotId, orientationPreview: 'upright' }];
+  const orientation: TarotOrientation = randomFn() < 0.5 ? 'upright' : 'reversed';
+  return [...current, { cardId, orientation }];
+}
+
+export function drawTarotCards(
+  deck: readonly TarotCard[],
+  count: TarotSpreadMode,
+  randomFn: () => number = Math.random,
+): TarotSelectedCard[] {
+  return deck.slice(0, count).reduce<TarotSelectedCard[]>(
+    (selected, card) => toggleTarotSelection(selected, card.id, count, randomFn),
+    [],
+  );
+}
+
+export function getTarotOrientationLabel(orientation: TarotOrientation): 'UPRIGHT' | 'REVERSED' {
+  return orientation === 'upright' ? 'UPRIGHT' : 'REVERSED';
 }
 
 export function changeTarotSpreadMode(
@@ -27,24 +44,10 @@ export function changeTarotSpreadMode(
   return current.slice(0, nextMode);
 }
 
-export function toggleCardOrientationPreview(
-  current: readonly TarotSelectedCard[],
-  slotIndex: number,
-): TarotSelectedCard[] {
-  return current.map((card, index) => {
-    if (index !== slotIndex) {
-      return card;
-    }
-    const nextOrientation: TarotOrientationPreview =
-      card.orientationPreview === 'upright' ? 'reversed' : 'upright';
-    return { ...card, orientationPreview: nextOrientation };
-  });
-}
-
 export function shuffleDeckSlots(
-  slots: readonly TarotDeckSlot[],
+  slots: readonly TarotCard[],
   randomFn: () => number = Math.random,
-): TarotDeckSlot[] {
+): TarotCard[] {
   const copy = [...slots];
   for (let i = copy.length - 1; i > 0; i -= 1) {
     const j = Math.floor(randomFn() * (i + 1));

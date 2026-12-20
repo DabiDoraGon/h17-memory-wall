@@ -246,6 +246,252 @@
   transform: translateY(-7px) scale(1.02);
 }
 
+@keyframes tarotShuffle {
+  0%, 100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  75% {
+    transform: translateX(5px) rotate(1deg);
+  }
+}
+
+.tarot-deck-shuffle {
+  animation: tarotShuffle 380ms ease-in-out;
+}
+
+@keyframes tarotReveal {
+  from {
+    opacity: 0;
+    transform: rotateY(75deg) translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0) translateY(0);
+  }
+}
+
+.tarot-card-reveal {
+  animation: tarotReveal 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  backface-visibility: hidden;
+}
+
+.major-arcana-effects,
+.major-arcana-surface-glaze {
+  --major-frame-opacity: 0.4;
+  --major-surface-opacity: 0.09;
+  --major-effect-glitter: none;
+  --major-effect-holographic: none;
+  --major-effect-gold-foil: none;
+  --major-effect-silver-foil: none;
+  --major-effect-shimmer: none;
+  --major-effect-vintage: none;
+  --major-effect-stardust: none;
+  --major-effect-radiance: none;
+  --major-effect-electric: none;
+  --major-effect-floral: none;
+}
+
+.major-arcana-effects {
+  border-color: transparent;
+  background-image:
+    linear-gradient(#f7f1e7, #f7f1e7),
+    linear-gradient(135deg, #8f81b0 0%, #d9c890 24%, #fff8df 43%, #a99ac5 62%, #f4e3b2 82%, #8f81b0 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 3px 8px rgba(75, 58, 94, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+}
+
+.major-arcana-effects[data-intensity='subtle'] {
+  --major-frame-opacity: 0.28;
+  --major-surface-opacity: 0.05;
+  box-shadow: 0 2px 6px rgba(75, 58, 94, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+.major-arcana-surface-glaze[data-intensity='subtle'] {
+  --major-surface-opacity: 0.05;
+}
+
+.major-arcana-effects[data-intensity='medium'] {
+  --major-frame-opacity: 0.43;
+  --major-surface-opacity: 0.09;
+  box-shadow: 0 3px 9px rgba(75, 58, 94, 0.26), 0 0 8px rgba(189, 166, 218, 0.2);
+}
+
+.major-arcana-surface-glaze[data-intensity='medium'] {
+  --major-surface-opacity: 0.09;
+}
+
+.major-arcana-effects[data-intensity='strong'] {
+  --major-frame-opacity: 0.58;
+  --major-surface-opacity: 0.13;
+  box-shadow: 0 4px 12px rgba(75, 58, 94, 0.3), 0 0 12px rgba(189, 166, 218, 0.26);
+}
+
+.major-arcana-surface-glaze[data-intensity='strong'] {
+  --major-surface-opacity: 0.13;
+}
+
+.major-arcana-effects::before,
+.major-arcana-surface-glaze {
+  background-image:
+    var(--major-effect-glitter),
+    var(--major-effect-holographic),
+    var(--major-effect-gold-foil),
+    var(--major-effect-silver-foil),
+    var(--major-effect-shimmer),
+    var(--major-effect-vintage),
+    var(--major-effect-stardust),
+    var(--major-effect-radiance),
+    var(--major-effect-electric),
+    var(--major-effect-floral);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.major-arcana-effects::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  mix-blend-mode: normal;
+  opacity: var(--major-frame-opacity);
+}
+
+.major-arcana-surface-glaze {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: var(--major-surface-opacity);
+}
+
+.major-arcana-effects[data-effects~='glitter'],
+.major-arcana-surface-glaze[data-effects~='glitter'] {
+  --major-effect-glitter:
+    radial-gradient(circle at 18% 25%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 34%, #fff3cc 0 1px, transparent 2px),
+    radial-gradient(circle at 42% 73%, #fff 0 1px, transparent 2px);
+}
+
+.major-arcana-effects[data-effects~='holographic'],
+.major-arcana-surface-glaze[data-effects~='holographic'] {
+  --major-effect-holographic: linear-gradient(118deg, rgba(255, 177, 209, 0.7), rgba(185, 225, 255, 0.72) 36%, rgba(205, 245, 220, 0.7) 68%, rgba(255, 218, 170, 0.7));
+}
+
+.major-arcana-effects[data-effects~='gold-foil'],
+.major-arcana-surface-glaze[data-effects~='gold-foil'] {
+  --major-effect-gold-foil: linear-gradient(132deg, transparent 22%, rgba(255, 231, 154, 0.9) 42%, rgba(255, 249, 218, 0.8) 50%, transparent 68%);
+}
+
+.major-arcana-effects[data-effects~='silver-foil'],
+.major-arcana-surface-glaze[data-effects~='silver-foil'] {
+  --major-effect-silver-foil: linear-gradient(126deg, transparent 20%, rgba(255, 255, 255, 0.95) 43%, rgba(201, 225, 246, 0.78) 51%, transparent 70%);
+}
+
+.major-arcana-effects[data-effects~='shimmer'],
+.major-arcana-surface-glaze[data-effects~='shimmer'] {
+  --major-effect-shimmer: linear-gradient(108deg, transparent 34%, rgba(255, 255, 255, 0.88) 49%, transparent 62%);
+}
+
+.major-arcana-effects[data-effects~='vintage'],
+.major-arcana-surface-glaze[data-effects~='vintage'] {
+  --major-effect-vintage: linear-gradient(145deg, rgba(112, 78, 48, 0.48), transparent 34%, transparent 69%, rgba(164, 119, 62, 0.42));
+}
+
+.major-arcana-effects[data-effects~='stardust'],
+.major-arcana-surface-glaze[data-effects~='stardust'] {
+  --major-effect-stardust:
+    radial-gradient(circle at 25% 35%, rgba(255, 255, 255, 0.95) 0 0.8px, transparent 1.8px),
+    radial-gradient(circle at 71% 21%, rgba(255, 244, 205, 0.9) 0 0.8px, transparent 1.8px),
+    radial-gradient(circle at 64% 76%, rgba(255, 255, 255, 0.9) 0 0.8px, transparent 1.8px);
+}
+
+.major-arcana-effects[data-effects~='radiance'],
+.major-arcana-surface-glaze[data-effects~='radiance'] {
+  --major-effect-radiance: radial-gradient(ellipse at 50% 34%, rgba(255, 235, 169, 0.82), transparent 66%);
+}
+
+.major-arcana-effects[data-effects~='electric'],
+.major-arcana-surface-glaze[data-effects~='electric'] {
+  --major-effect-electric: linear-gradient(132deg, transparent 29%, rgba(175, 227, 255, 0.82) 31%, transparent 34%, transparent 64%, rgba(220, 198, 255, 0.78) 66%, transparent 69%);
+}
+
+.major-arcana-effects[data-effects~='floral'],
+.major-arcana-surface-glaze[data-effects~='floral'] {
+  --major-effect-floral:
+    radial-gradient(circle at 16% 20%, rgba(249, 192, 204, 0.85) 0 3px, transparent 5px),
+    radial-gradient(circle at 84% 78%, rgba(194, 220, 177, 0.85) 0 4px, transparent 6px),
+    radial-gradient(circle at 80% 18%, rgba(247, 215, 159, 0.76) 0 2px, transparent 5px);
+}
+
+.major-arcana-effects[data-effects~='holographic']::after,
+.major-arcana-effects[data-effects~='shimmer']::after,
+.major-arcana-surface-glaze[data-effects~='holographic']::after,
+.major-arcana-surface-glaze[data-effects~='shimmer']::after {
+  content: '';
+  position: absolute;
+  inset: -35% -70%;
+  background: linear-gradient(108deg, transparent 43%, rgba(255, 255, 255, 0.5) 50%, transparent 57%);
+  pointer-events: none;
+  animation: majorArcanaFoilSweep 14s ease-in-out infinite;
+}
+
+.major-arcana-effects::after {
+  mix-blend-mode: screen;
+  opacity: var(--major-frame-opacity);
+}
+
+.major-arcana-surface-glaze::after {
+  mix-blend-mode: soft-light;
+  opacity: 0.65;
+}
+
+@keyframes majorArcanaFoilSweep {
+  0%, 100% {
+    transform: translateX(-24%);
+  }
+  50% {
+    transform: translateX(24%);
+  }
+}
+
+@media (max-width: 640px) {
+  .major-arcana-effects {
+    --major-frame-opacity: 0.34;
+    --major-surface-opacity: 0.065;
+  }
+
+  .major-arcana-effects[data-intensity='subtle'] {
+    --major-frame-opacity: 0.22;
+    --major-surface-opacity: 0.04;
+  }
+
+  .major-arcana-surface-glaze[data-intensity='subtle'] {
+    --major-surface-opacity: 0.04;
+  }
+
+  .major-arcana-effects[data-intensity='strong'] {
+    --major-frame-opacity: 0.46;
+    --major-surface-opacity: 0.095;
+  }
+
+  .major-arcana-surface-glaze[data-intensity='strong'] {
+    --major-surface-opacity: 0.095;
+  }
+  .major-arcana-effects[data-effects~='holographic']::after,
+  .major-arcana-effects[data-effects~='shimmer']::after,
+  .major-arcana-surface-glaze[data-effects~='holographic']::after,
+  .major-arcana-surface-glaze[data-effects~='shimmer']::after {
+    animation-duration: 20s;
+  }
+}
+
 /* Gentle bounce wiggle on cassette sticker when playing */
 @keyframes gentleWobble {
   0%, 100% {
@@ -316,6 +562,13 @@
     transition: opacity 120ms ease;
   }
 
+  .tarot-deck-shuffle,
+  .tarot-card-reveal,
+  .major-arcana-effects::after,
+  .major-arcana-surface-glaze::after {
+    animation: none;
+  }
+
   .polaroid-card:active,
   .polaroid-card:focus-visible,
   .polaroid-card:hover {
@@ -323,6 +576,1579 @@
   }
 
   .tarot-card-btn.is-selected {
-    transform: translateY(-4px);
+    transform: none;
+  }
+}
+
+.secret-arcana-card {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 10rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid #a87d3d;
+  border-radius: 1rem;
+  background: #f7f1e4;
+  box-shadow:
+    0 5px 12px rgba(67, 51, 37, 0.3),
+    0 0 0 1px rgba(255, 247, 215, 0.85) inset,
+    0 0 11px rgba(217, 183, 103, 0.35);
+}
+
+.secret-arcana-card::before,
+.secret-arcana-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.secret-arcana-card::before {
+  background-image:
+    linear-gradient(transparent, transparent),
+    linear-gradient(135deg, #fff4c4 0%, #9a6e2c 19%, #ffefb0 38%, #bd9349 61%, #fff8d8 82%, #946a2b 100%);
+  opacity: 0.66;
+}
+
+.secret-arcana-card::after {
+  border-width: 1px;
+  background-image:
+    linear-gradient(transparent, transparent),
+    linear-gradient(110deg, transparent 34%, rgba(255, 255, 238, 0.95) 49%, transparent 62%);
+  background-size: 100% 100%, 240% 240%;
+  background-position: center, -100% 50%;
+  opacity: 0.72;
+}
+
+.secret-arcana-paper {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 48% 48%, rgba(255, 255, 255, 0.72), transparent 68%),
+    linear-gradient(145deg, #fbf4df, #f1e6ce 52%, #fff9eb);
+}
+
+.secret-arcana-art-window {
+  position: absolute;
+  z-index: 1;
+  inset: 9% 9% 22%;
+  overflow: hidden;
+  border: 1px solid rgba(168, 137, 79, 0.54);
+  border-radius: 0.55rem;
+  background: #f2eadc;
+  box-shadow:
+    0 0 0 2px rgba(255, 250, 230, 0.75) inset,
+    0 2px 6px rgba(81, 64, 46, 0.14);
+}
+
+.secret-arcana-artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.secret-arcana-art-glaze {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  opacity: 0.055;
+}
+
+.secret-arcana-card[data-secret-id='teacher'] .secret-arcana-art-glaze {
+  background: radial-gradient(ellipse at 52% 70%, rgba(255, 224, 137, 0.95), transparent 60%);
+  animation: secretBookAura 900ms ease-out 320ms both;
+}
+
+.secret-arcana-card[data-secret-id='student'] .secret-arcana-art-glaze {
+  background: linear-gradient(125deg, rgba(216, 226, 255, 0.9), rgba(226, 210, 255, 0.68) 48%, rgba(255, 233, 178, 0.78));
+  animation: secretStudentAura 1100ms ease-out 850ms both;
+}
+
+.secret-arcana-caption {
+  position: absolute;
+  z-index: 4;
+  right: 7%;
+  bottom: 3.2%;
+  left: 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.secret-arcana-title {
+  color: #43384f;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+}
+
+.secret-arcana-subtitle {
+  color: #786443;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 5.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+}
+
+.secret-arcana-orientation {
+  margin-top: 2px;
+  padding: 2px 8px;
+  border: 1px solid rgba(170, 132, 61, 0.76);
+  border-radius: 999px;
+  background: rgba(255, 252, 240, 0.94);
+  color: #51445d;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+}
+
+.secret-arcana-frame {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(74, 53, 26, 0.25));
+}
+
+.secret-arcana-card[data-secret-id='teacher']::before {
+  animation: secretEdgeIgnite 1050ms ease-out 390ms both;
+}
+
+.secret-arcana-card[data-secret-id='teacher']::after {
+  animation: secretFoilSweep 1250ms ease-out 450ms both;
+}
+
+.secret-arcana-card[data-secret-id='student']::before {
+  animation: secretEdgeIgnite 1200ms ease-out 900ms both;
+}
+
+.secret-arcana-card[data-secret-id='student']::after {
+  animation: secretFoilSweep 1400ms ease-out 1050ms both;
+}
+
+.secret-book-glow {
+  animation: secretBookIlluminate 780ms ease-out both;
+}
+
+.secret-book-rays {
+  opacity: 0;
+  animation: secretBookRays 800ms ease-out 220ms both;
+}
+
+.secret-student-page-star {
+  animation: secretStarIgnite 520ms ease-out 80ms both;
+}
+
+.secret-student-page-sparkle,
+.secret-student-star-trail {
+  opacity: 0;
+  animation: secretStarRise 520ms ease-out both;
+}
+
+@keyframes secretBookIlluminate {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.82;
+  }
+}
+
+@keyframes secretBookRays {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.48;
+  }
+}
+
+@keyframes secretStarIgnite {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes secretStarRise {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+@keyframes secretBookAura {
+  from {
+    opacity: 0.055;
+  }
+  to {
+    opacity: 0.16;
+  }
+}
+
+@keyframes secretStudentAura {
+  from {
+    opacity: 0.035;
+  }
+  to {
+    opacity: 0.12;
+  }
+}
+
+@keyframes secretEdgeIgnite {
+  from {
+    opacity: 0.24;
+  }
+  to {
+    opacity: 0.88;
+  }
+}
+
+@keyframes secretFoilSweep {
+  from {
+    background-position: center, -100% 50%;
+    opacity: 0.2;
+  }
+  to {
+    background-position: center, 100% 50%;
+    opacity: 0.82;
+  }
+}
+
+@media (min-width: 640px) {
+  .secret-arcana-card {
+    width: 12rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .secret-arcana-card {
+    box-shadow:
+      0 4px 9px rgba(67, 51, 37, 0.25),
+      0 0 0 1px rgba(255, 247, 215, 0.82) inset,
+      0 0 8px rgba(217, 183, 103, 0.28);
+  }
+
+  .secret-arcana-art-glaze {
+    opacity: 0.04;
+  }
+
+  .secret-arcana-card[data-secret-id='teacher'] .secret-arcana-art-glaze {
+    animation-name: secretBookAuraMobile;
+  }
+
+  .secret-arcana-card[data-secret-id='student'] .secret-arcana-art-glaze {
+    animation-name: secretStudentAuraMobile;
+  }
+
+  .secret-arcana-card[data-secret-id='teacher']::before,
+  .secret-arcana-card[data-secret-id='student']::before {
+    animation-duration: 1250ms;
+  }
+
+  .secret-arcana-card[data-secret-id='teacher']::after,
+  .secret-arcana-card[data-secret-id='student']::after {
+    animation-duration: 1600ms;
+  }
+}
+
+@keyframes secretBookAuraMobile {
+  from {
+    opacity: 0.04;
+  }
+  to {
+    opacity: 0.1;
+  }
+}
+
+@keyframes secretStudentAuraMobile {
+  from {
+    opacity: 0.04;
+  }
+  to {
+    opacity: 0.085;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secret-arcana-card::before,
+  .secret-arcana-card::after,
+  .secret-arcana-card[data-secret-id='teacher']::before,
+  .secret-arcana-card[data-secret-id='teacher']::after,
+  .secret-arcana-card[data-secret-id='student']::before,
+  .secret-arcana-card[data-secret-id='student']::after,
+  .secret-arcana-art-glaze,
+  .secret-book-glow,
+  .secret-book-rays,
+  .secret-student-page-star,
+  .secret-student-page-sparkle,
+  .secret-student-star-trail {
+    animation: none;
+  }
+
+  .secret-arcana-card::before {
+    opacity: 0.72;
+  }
+
+  .secret-arcana-card::after {
+    opacity: 0.42;
+  }
+
+  .secret-book-glow {
+    opacity: 0.64;
+  }
+
+  .secret-book-rays {
+    opacity: 0.42;
+  }
+
+  .secret-student-page-star,
+  .secret-student-page-sparkle,
+  .secret-student-star-trail {
+    opacity: 1;
+  }
+
+  .secret-arcana-card[data-secret-id='teacher'] .secret-arcana-art-glaze {
+    animation: none;
+    opacity: 0.08;
+  }
+
+  .secret-arcana-card[data-secret-id='student'] .secret-arcana-art-glaze {
+    animation: none;
+    opacity: 0.07;
+  }
+}
+
+.secret-arcana-card[data-secret-id='memories'] .secret-arcana-art-glaze {
+  background:
+    radial-gradient(circle at 50% 55%, rgba(255, 237, 175, 0.9), transparent 48%),
+    linear-gradient(128deg, rgba(255, 248, 215, 0.7), rgba(226, 170, 116, 0.25) 56%, rgba(255, 244, 199, 0.7));
+  animation: secretMemoryAura 1400ms ease-out 780ms both;
+}
+
+.secret-arcana-card[data-secret-id='memories']::before {
+  animation: secretEdgeIgnite 1100ms ease-out 380ms both;
+}
+
+.secret-arcana-card[data-secret-id='memories']::after {
+  animation: secretFoilSweep 1500ms ease-out 520ms both;
+}
+
+.secret-memory-photo {
+  opacity: 0.78;
+  filter: drop-shadow(0 2px 2px rgba(111, 82, 56, 0.14));
+  animation: secretMemoryPhotoGlow 900ms ease-out both;
+}
+
+.secret-memory-photo-one {
+  animation-delay: 900ms;
+}
+
+.secret-memory-photo-two {
+  animation-delay: 1120ms;
+}
+
+.secret-memory-photo-three {
+  animation-delay: 1340ms;
+}
+
+.secret-memory-photo-four {
+  animation-delay: 1560ms;
+}
+
+.secret-memory-dust {
+  animation: secretMemoryDust 1800ms ease-in-out 1400ms both;
+}
+
+.secret-memory-petals {
+  animation: secretMemoryPetals 1800ms ease-in-out 1600ms both;
+}
+
+.secret-arcana-card[data-secret-id='parents'] {
+  background: #e8d9bd;
+  border-color: #a67568;
+  box-shadow:
+    0 5px 12px rgba(67, 51, 37, 0.28),
+    0 0 0 1px rgba(248, 227, 217, 0.9) inset,
+    0 0 12px rgba(193, 142, 114, 0.38);
+}
+
+.secret-arcana-card[data-secret-id='parents'] .secret-arcana-paper {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255, 250, 224, 0.82), transparent 68%),
+    linear-gradient(145deg, #e8d9bd, #b9d9c9 58%, #f2ead7);
+}
+
+.secret-arcana-card[data-secret-id='parents'] .secret-arcana-art-glaze {
+  background:
+    radial-gradient(circle at 50% 52%, rgba(255, 238, 183, 0.9), transparent 48%),
+    linear-gradient(125deg, rgba(185, 217, 201, 0.7), rgba(216, 163, 165, 0.45));
+  animation: secretParentsAura 1300ms ease-out 720ms both;
+}
+
+.secret-arcana-card[data-secret-id='parents']::before {
+  background-image:
+    linear-gradient(transparent, transparent),
+    linear-gradient(135deg, #f3cec3, #9b685f 20%, #f0d1c6 43%, #b97868 68%, #e6bbb3 84%, #7e5a55);
+  animation: secretEdgeIgnite 1100ms ease-out 380ms both;
+}
+
+.secret-arcana-card[data-secret-id='parents']::after {
+  animation: secretFoilSweep 1500ms ease-out 520ms both;
+}
+
+.secret-parents-window,
+.secret-parents-family,
+.secret-parents-petals,
+.secret-parents-house {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.secret-parents-window {
+  animation: secretParentsWindow 900ms ease-out 420ms both;
+}
+
+.secret-parents-family {
+  animation: secretParentsFamily 900ms ease-out 680ms both;
+}
+
+.secret-parents-petals {
+  animation: secretParentsPetals 1800ms ease-in-out 1100ms both;
+}
+
+.secret-reveal-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #493d4f;
+}
+
+.secret-reveal-overlay[data-secret-card='parents'] .secret-reveal-backdrop {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(185, 217, 201, 0.42), transparent 38%),
+    rgba(43, 50, 46, 0.86);
+}
+
+.secret-reveal-overlay[data-secret-card='parents'] .secret-reveal-light {
+  background: radial-gradient(circle, rgba(232, 217, 189, 0.96), rgba(193, 142, 114, 0.42) 44%, transparent 69%);
+}
+
+.secret-arcana-card[data-secret-id='lesson'] {
+  background: #263b5a;
+  border-color: #6684a9;
+  box-shadow:
+    0 5px 12px rgba(38, 59, 90, 0.32),
+    0 0 0 1px rgba(216, 232, 239, 0.86) inset,
+    0 0 13px rgba(168, 198, 214, 0.42);
+}
+
+.secret-arcana-card[data-secret-id='lesson'] .secret-arcana-paper {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(216, 232, 239, 0.72), transparent 64%),
+    linear-gradient(145deg, #263b5a, #6684a9 58%, #d8c9a6);
+}
+
+.secret-arcana-card[data-secret-id='lesson'] .secret-arcana-art-glaze {
+  background:
+    radial-gradient(circle at 50% 62%, rgba(168, 198, 214, 0.92), transparent 52%),
+    linear-gradient(125deg, rgba(168, 198, 214, 0.52), rgba(184, 140, 98, 0.22));
+  animation: secretLessonAura 1800ms ease-in-out 900ms both;
+}
+
+.secret-arcana-card[data-secret-id='lesson']::before {
+  background-image:
+    linear-gradient(transparent, transparent),
+    linear-gradient(135deg, #d9edf4, #263b5a 20%, #6684a9 43%, #b88c62 68%, #a8c6d6 84%, #263b5a);
+  animation: secretLessonEdge 1800ms ease-in-out 500ms both;
+}
+
+.secret-arcana-card[data-secret-id='lesson']::after {
+  animation: secretLessonFoil 2400ms ease-in-out 700ms both;
+}
+
+.secret-lesson-book-glow {
+  animation: secretLessonBookGlow 1700ms ease-in-out 650ms both;
+}
+
+.secret-lesson-symbols {
+  animation: secretLessonSymbols 2200ms ease-in-out 1100ms both;
+}
+
+.secret-lesson-stardust {
+  animation: secretLessonStardust 2600ms ease-in-out 1300ms both;
+}
+
+.secret-arcana-card[data-secret-id='growth'] {
+  background: #d6e7b8;
+  border-color: #629b78;
+  box-shadow:
+    0 5px 12px rgba(40, 92, 69, 0.28),
+    0 0 0 1px rgba(233, 213, 164, 0.82) inset,
+    0 0 13px rgba(98, 155, 120, 0.38);
+}
+
+.secret-arcana-card[data-secret-id='growth'] .secret-arcana-paper {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(233, 213, 164, 0.62), transparent 66%),
+    linear-gradient(145deg, #d6e7b8, #a9ce9b 58%, #629b78);
+}
+
+.secret-arcana-card[data-secret-id='growth'] .secret-arcana-art-glaze {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(233, 213, 164, 0.82), transparent 48%),
+    linear-gradient(125deg, rgba(98, 155, 120, 0.62), rgba(214, 231, 184, 0.38));
+  animation: secretGrowthAura 2200ms ease-in-out 700ms both;
+}
+
+.secret-arcana-card[data-secret-id='growth']::before {
+  background-image:
+    linear-gradient(transparent, transparent),
+    linear-gradient(135deg, #d6e7b8, #285c45 22%, #629b78 46%, #e9d5a4 70%, #285c45);
+  animation: secretGrowthEdge 1800ms ease-in-out 500ms both;
+}
+
+.secret-arcana-card[data-secret-id='growth']::after {
+  animation: secretGrowthFoil 2600ms ease-in-out 800ms both;
+}
+
+.secret-growth-roots,
+.secret-growth-flowers,
+.secret-growth-dust,
+.secret-growth-butterflies,
+.secret-growth-sunlight {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.secret-growth-roots {
+  animation: secretGrowthRoots 2200ms ease-in-out 700ms both;
+}
+
+.secret-growth-flowers {
+  animation: secretGrowthFlowers 1800ms ease-in-out 1100ms both;
+}
+
+.secret-growth-dust,
+.secret-growth-sunlight {
+  animation: secretGrowthParticles 2600ms ease-in-out 1200ms both;
+}
+
+.secret-growth-butterflies {
+  animation: secretGrowthButterflies 2600ms ease-in-out 1400ms both;
+}
+
+.secret-arcana-card[data-secret-id='bias'] {
+  background: #101827;
+  border: 1px solid #6d6045;
+  border-radius: 1rem;
+  box-shadow:
+    0 8px 22px rgba(7, 11, 18, 0.42),
+    0 0 0 1px rgba(230, 208, 154, 0.42) inset,
+    0 0 16px rgba(230, 208, 154, 0.12);
+}
+
+.secret-bias-front {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(24, 39, 61, 0.62), transparent 58%),
+    linear-gradient(145deg, #101827, #1a2435 58%, #0b111d);
+  color: #e6d09a;
+}
+
+.secret-bias-front::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: -25%;
+  width: 18%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 199, 0.68), transparent);
+  opacity: 0;
+  animation: secretBiasChampagne 2200ms ease-in-out 900ms both;
+}
+
+.secret-bias-front span {
+  position: relative;
+  z-index: 2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 7.2vw, 34px);
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-shadow:
+    0 1px 0 #fff0b7,
+    0 3px 5px rgba(3, 7, 12, 0.92),
+    0 0 12px rgba(230, 208, 154, 0.24);
+  animation: secretBiasText 1500ms ease-out 450ms both;
+}
+
+.secret-reveal-overlay[data-secret-card='lesson'] .secret-reveal-backdrop {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(168, 198, 214, 0.38), transparent 42%),
+    rgba(25, 38, 60, 0.88);
+  backdrop-filter: blur(2px);
+}
+
+.secret-reveal-overlay[data-secret-card='lesson'] .secret-reveal-light {
+  background: radial-gradient(circle, rgba(216, 235, 244, 0.82), rgba(102, 132, 169, 0.34) 46%, transparent 72%);
+  filter: blur(3px);
+  animation-duration: 2200ms;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+
+.secret-reveal-overlay[data-secret-card='lesson'] .secret-reveal-card-flip {
+  animation-name: secretLessonRevealCard;
+  animation-duration: 2600ms;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  animation-delay: 900ms;
+}
+
+.secret-lesson-ripples {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(72vw, 390px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.secret-lesson-ripples span {
+  position: absolute;
+  inset: 42%;
+  border: 1px solid rgba(168, 198, 214, 0.72);
+  border-radius: 999px;
+  box-shadow:
+    0 0 12px rgba(168, 198, 214, 0.24),
+    inset 0 0 12px rgba(168, 198, 214, 0.16);
+  opacity: 0;
+  animation: secretLessonRipple 2300ms cubic-bezier(.4, 0, .2, 1) 500ms both;
+}
+
+.secret-lesson-ripples span:nth-child(2) {
+  animation-delay: 900ms;
+}
+
+.secret-lesson-ripples span:nth-child(3) {
+  animation-delay: 1300ms;
+}
+
+.secret-reveal-overlay[data-secret-card='growth'] .secret-reveal-backdrop {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(214, 231, 184, 0.34), transparent 42%),
+    rgba(24, 55, 43, 0.88);
+  backdrop-filter: blur(2px);
+}
+
+.secret-reveal-overlay[data-secret-card='growth'] .secret-reveal-light {
+  background: radial-gradient(circle, rgba(233, 213, 164, 0.72), rgba(98, 155, 120, 0.38) 44%, transparent 72%);
+  filter: blur(3px);
+  animation-duration: 2600ms;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+
+.secret-reveal-overlay[data-secret-card='growth'] .secret-reveal-card-flip {
+  animation-name: secretGrowthRevealCard;
+  animation-duration: 2600ms;
+  animation-timing-function: cubic-bezier(.38, 0, .22, 1);
+  animation-delay: 900ms;
+}
+
+.secret-reveal-overlay[data-secret-card='growth'][data-phase='summoning'] .secret-reveal-card-face.secret-reveal-card-front {
+  opacity: 0;
+}
+
+.secret-reveal-overlay[data-secret-card='growth'][data-phase='summoning'] .secret-reveal-card-flip {
+  animation: none;
+}
+
+.secret-growth-reveal-seed {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210px;
+  height: 210px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.secret-growth-reveal-seed span {
+  position: absolute;
+  display: block;
+}
+
+.secret-growth-reveal-seed-core {
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 24px;
+  border-radius: 70% 30% 70% 30%;
+  background: linear-gradient(145deg, #e9d5a4, #629b78);
+  box-shadow: 0 0 18px rgba(98, 155, 120, 0.72);
+  transform: translate(-50%, -50%) rotate(-16deg);
+  animation: secretGrowthSeed 5500ms cubic-bezier(.38, 0, .22, 1) both;
+}
+
+.secret-growth-reveal-sprout {
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 70px;
+  border-radius: 999px;
+  background: #629b78;
+  transform: translate(-50%, -100%) scaleY(0);
+  transform-origin: bottom;
+  animation: secretGrowthSprout 5600ms cubic-bezier(.38, 0, .22, 1) 900ms both;
+}
+
+.secret-growth-reveal-roots {
+  left: 50%;
+  top: calc(50% + 20px);
+  width: 90px;
+  height: 40px;
+  border-top: 2px solid #a9ce9b;
+  border-radius: 50%;
+  opacity: 0;
+  animation: secretGrowthRevealRoots 5600ms ease-in-out 2200ms both;
+}
+
+.secret-growth-reveal-bloom {
+  left: 50%;
+  top: calc(50% - 72px);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #d6e7b8 0 8%, transparent 9%),
+    radial-gradient(circle at 50% 18%, #629b78 0 18%, transparent 19%),
+    radial-gradient(circle at 82% 50%, #629b78 0 18%, transparent 19%),
+    radial-gradient(circle at 50% 82%, #629b78 0 18%, transparent 19%),
+    radial-gradient(circle at 18% 50%, #629b78 0 18%, transparent 19%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.3);
+  animation: secretGrowthBloom 5600ms cubic-bezier(.38, 0, .22, 1) 3600ms both;
+}
+
+.secret-reveal-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 239, 188, 0.28), transparent 38%),
+    rgba(43, 37, 43, 0.84);
+  backdrop-filter: blur(3px);
+  animation: secretRevealBackdrop 650ms ease-out both;
+}
+
+.secret-reveal-light {
+  position: absolute;
+  width: min(72vw, 390px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 248, 207, 0.96), rgba(245, 195, 106, 0.48) 42%, transparent 69%);
+  filter: blur(4px);
+  opacity: 0;
+  animation: secretRevealLight 1500ms ease-out 300ms both;
+}
+
+.secret-reveal-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.secret-reveal-dust span {
+  --dust-index: 0;
+  --dust-x: calc((var(--dust-index) - 9) * 3.2vw);
+  position: absolute;
+  left: calc(50% + var(--dust-x));
+  bottom: 45%;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: #fff1a6;
+  box-shadow: 0 0 8px #e9bd69;
+  animation: secretRevealDust 2200ms ease-out calc(220ms + var(--dust-index) * 38ms) both;
+}
+
+.secret-reveal-controls {
+  position: absolute;
+  z-index: 12;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.secret-reveal-control {
+  min-height: 44px;
+  pointer-events: auto;
+  border: 1px solid rgba(255, 237, 188, 0.72);
+  border-radius: 999px;
+  background: rgba(255, 250, 232, 0.92);
+  padding: 9px 13px;
+  color: #65513f;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 5px 16px rgba(52, 38, 24, 0.18);
+}
+
+.secret-reveal-close {
+  display: inline-grid;
+  margin-left: auto;
+  width: 44px;
+  place-items: center;
+  padding: 0;
+}
+
+.secret-reveal-stage {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  width: 100%;
+  min-height: 100%;
+  place-items: center;
+  padding: 72px 16px 24px;
+}
+
+.secret-reveal-card-flip {
+  position: relative;
+  width: min(16rem, calc(100vw - 32px));
+  aspect-ratio: 3 / 4;
+  margin-top: -5vh;
+  perspective: 1200px;
+  transform-origin: center;
+  animation: secretRevealCard 1500ms cubic-bezier(.16, .75, .24, 1) 780ms both;
+  transition: transform 650ms ease;
+  transform-style: preserve-3d;
+}
+
+.secret-reveal-card-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.secret-reveal-card-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+}
+
+.secret-reveal-card-face .secret-arcana-card {
+  width: 100%;
+  height: 100%;
+}
+
+.secret-reveal-card-back {
+  overflow: hidden;
+  border: 1px solid #bd9451;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 244, 199, 0.92), transparent 45%),
+    #f6edda;
+  box-shadow: 0 12px 34px rgba(63, 48, 35, 0.32);
+  transform: rotateY(180deg);
+}
+
+.secret-reveal-interpretation {
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.secret-reveal-interpretation h2,
+.secret-reveal-announcement h2 {
+  margin: 3px 0 0;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+
+.secret-reveal-subtitle,
+.secret-reveal-announcement p {
+  margin: 2px 0 8px;
+  color: #80613e;
+  font-family: Georgia, serif;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.secret-reveal-message {
+  margin: 6px 0;
+  color: #9a684f;
+  font-family: Georgia, serif;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+}
+
+.secret-reveal-secret-label {
+  display: inline-block;
+  border: 1px solid #bd9451;
+  border-radius: 999px;
+  background: rgba(255, 252, 238, 0.88);
+  padding: 4px 9px;
+  color: #81612e;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.secret-reveal-meaning {
+  margin: 8px 0;
+  color: #51445d;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.secret-reveal-interpretation blockquote {
+  margin: 0;
+  border-top: 1px solid rgba(173, 137, 82, 0.45);
+  padding-top: 8px;
+  color: #645a64;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.secret-reveal-orientation {
+  display: inline-block;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: #fffaf0;
+  padding: 3px 8px;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.secret-reveal-announcement {
+  position: absolute;
+  z-index: 8;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  width: min(330px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  text-align: center;
+  color: #fffaf0;
+  text-shadow: 0 2px 12px rgba(67, 48, 24, 0.72);
+  animation: secretRevealAnnouncement 500ms ease-out both;
+}
+
+.secret-reveal-announcement h2 {
+  color: #fff8d8;
+  text-shadow: 0 2px 12px rgba(87, 61, 29, 0.8);
+}
+
+.secret-reveal-announcement p {
+  color: #fff7dc;
+}
+
+.secret-reveal-explore {
+  min-height: 48px;
+  border: 1px solid #f2d98d;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff1ba, #cf9a48);
+  padding: 10px 18px;
+  color: #51402f;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: 0 8px 24px rgba(86, 61, 27, 0.32);
+}
+
+@keyframes secretMemoryAura {
+  from { opacity: 0.04; }
+  to { opacity: 0.13; }
+}
+
+@keyframes secretMemoryPhotoGlow {
+  0% { opacity: 0.52; filter: brightness(.92); }
+  55% { opacity: 1; filter: brightness(1.12) drop-shadow(0 0 4px rgba(255, 234, 167, .65)); }
+  100% { opacity: 0.82; filter: brightness(1); }
+}
+
+@keyframes secretMemoryDust {
+  from { opacity: .15; transform: translateY(5px); }
+  50% { opacity: .9; transform: translateY(-3px); }
+  to { opacity: .42; transform: translateY(1px); }
+}
+
+@keyframes secretMemoryPetals {
+  from { opacity: .15; transform: translateY(-5px) rotate(-2deg); }
+  45% { opacity: .82; transform: translateY(8px) rotate(4deg); }
+  to { opacity: .55; transform: translateY(16px) rotate(-3deg); }
+}
+
+@keyframes secretParentsAura {
+  from { opacity: 0.04; }
+  to { opacity: 0.16; }
+}
+
+@keyframes secretParentsWindow {
+  from { opacity: 0.35; filter: brightness(.75); }
+  60% { opacity: 1; filter: brightness(1.18) drop-shadow(0 0 5px rgba(255, 237, 175, .7)); }
+  to { opacity: 0.92; filter: brightness(1); }
+}
+
+@keyframes secretParentsFamily {
+  from { opacity: 0.45; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes secretParentsPetals {
+  from { opacity: 0.12; transform: translateY(-5px) rotate(-3deg); }
+  50% { opacity: 0.82; transform: translateY(7px) rotate(4deg); }
+  to { opacity: 0.58; transform: translateY(14px) rotate(-2deg); }
+}
+
+@keyframes secretRevealBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes secretRevealLight {
+  0% { opacity: 0; transform: scale(.18); }
+  48% { opacity: .92; transform: scale(.72); }
+  100% { opacity: .38; transform: scale(1.1); }
+}
+
+@keyframes secretRevealDust {
+  0% { opacity: 0; transform: translateY(80px) scale(.3); }
+  45% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-210px) scale(1); }
+}
+
+@keyframes secretRevealCard {
+  0% { opacity: 0; transform: scale(.08) rotate(-8deg); }
+  55% { opacity: 1; transform: scale(.88) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes secretRevealAnnouncement {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes secretLessonAura {
+  from { opacity: 0.04; }
+  50% { opacity: 0.14; }
+  to { opacity: 0.1; }
+}
+
+@keyframes secretLessonEdge {
+  from { opacity: 0.35; }
+  55% { opacity: 0.88; }
+  to { opacity: 0.68; }
+}
+
+@keyframes secretLessonFoil {
+  from { background-position: center, -100% 50%; opacity: 0.18; }
+  50% { background-position: center, 20% 50%; opacity: 0.72; }
+  to { background-position: center, 100% 50%; opacity: 0.36; }
+}
+
+@keyframes secretLessonBookGlow {
+  from { opacity: 0.35; }
+  55% { opacity: 1; filter: drop-shadow(0 0 4px rgba(168, 198, 214, .8)); }
+  to { opacity: 0.78; }
+}
+
+@keyframes secretLessonSymbols {
+  from { opacity: 0.35; }
+  60% { opacity: 1; filter: drop-shadow(0 0 3px rgba(168, 198, 214, .6)); }
+  to { opacity: 0.82; }
+}
+
+@keyframes secretLessonStardust {
+  from { opacity: 0.15; transform: translateY(4px); }
+  55% { opacity: 0.9; transform: translateY(-5px); }
+  to { opacity: 0.46; transform: translateY(0); }
+}
+
+@keyframes secretLessonRipple {
+  0% { inset: 42%; opacity: 0; }
+  18% { opacity: 0.72; }
+  100% { inset: 2%; opacity: 0; }
+}
+
+@keyframes secretLessonRevealCard {
+  0% { opacity: 0; transform: translateY(10px) scale(.94); }
+  65% { opacity: 1; transform: translateY(-3px) scale(1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes secretGrowthAura {
+  from { opacity: 0.04; }
+  55% { opacity: 0.16; }
+  to { opacity: 0.11; }
+}
+
+@keyframes secretGrowthEdge {
+  from { opacity: 0.32; }
+  55% { opacity: 0.9; }
+  to { opacity: 0.68; }
+}
+
+@keyframes secretGrowthFoil {
+  from { background-position: center, -100% 50%; opacity: 0.18; }
+  55% { background-position: center, 20% 50%; opacity: 0.76; }
+  to { background-position: center, 100% 50%; opacity: 0.38; }
+}
+
+@keyframes secretGrowthRoots {
+  from { opacity: 0.35; stroke-dasharray: 5 8; }
+  60% { opacity: 1; stroke-dasharray: 28 4; filter: drop-shadow(0 0 3px rgba(233, 213, 164, .6)); }
+  to { opacity: 0.78; stroke-dasharray: 32 2; }
+}
+
+@keyframes secretGrowthFlowers {
+  from { opacity: 0.25; transform: scale(.7); }
+  65% { opacity: 1; transform: scale(1); }
+  to { opacity: 0.82; transform: scale(1); }
+}
+
+@keyframes secretGrowthParticles {
+  from { opacity: 0.15; transform: translateY(5px); }
+  55% { opacity: 0.9; transform: translateY(-5px); }
+  to { opacity: 0.48; transform: translateY(0); }
+}
+
+@keyframes secretGrowthButterflies {
+  from { opacity: 0.2; transform: translateY(4px); }
+  55% { opacity: 0.85; transform: translate(-3px, -8px); }
+  to { opacity: 0.45; transform: translateY(0); }
+}
+
+@keyframes secretGrowthRevealCard {
+  0% { opacity: 0; transform: translateY(8px) scale(.96); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes secretGrowthSeed {
+  0% { opacity: 0.45; transform: translate(-50%, -50%) rotate(-16deg) scale(.7); }
+  20% { opacity: 1; transform: translate(-50%, -50%) rotate(-16deg) scale(1); }
+  38% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, 55px) scale(.45); }
+}
+
+@keyframes secretGrowthSprout {
+  0%, 18% { opacity: 0; transform: translate(-50%, -100%) scaleY(0); }
+  38% { opacity: 1; transform: translate(-50%, -100%) scaleY(.45); }
+  100% { opacity: 0.9; transform: translate(-50%, -100%) scaleY(1); }
+}
+
+@keyframes secretGrowthRevealRoots {
+  0%, 24% { opacity: 0; transform: scaleX(.2); }
+  55% { opacity: 0.8; transform: scaleX(.8); }
+  100% { opacity: 0.42; transform: scaleX(1); }
+}
+
+@keyframes secretGrowthBloom {
+  0%, 52% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+  72% { opacity: 0.9; transform: translate(-50%, -50%) scale(.72); }
+  100% { opacity: 0.32; transform: translate(-50%, -50%) scale(1); }
+}
+
+@media (max-width: 430px) {
+  .secret-reveal-card-flip {
+    width: min(14rem, calc(100vw - 48px));
+  }
+
+  .secret-reveal-interpretation h2 {
+    font-size: 17px;
+  }
+
+  .secret-reveal-meaning {
+    font-size: 11px;
+  }
+
+  .secret-reveal-interpretation blockquote {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secret-reveal-backdrop,
+  .secret-reveal-light,
+  .secret-reveal-dust span,
+  .secret-reveal-card-flip,
+  .secret-reveal-announcement,
+  .secret-bias-reveal-flip,
+  .secret-bias-front::after,
+  .secret-bias-front span,
+  .secret-lesson-ripples span,
+  .secret-memory-photo,
+  .secret-memory-dust,
+  .secret-memory-petals,
+  .secret-parents-window,
+  .secret-parents-family,
+  .secret-parents-petals {
+    animation: none;
+  }
+
+  .secret-reveal-light {
+    opacity: 0.32;
+  }
+
+  .secret-reveal-dust span {
+    opacity: 0.3;
+  }
+
+  .secret-bias-reveal-flip {
+    transition: none;
+  }
+
+  .secret-bias-reveal-flip.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .secret-memory-photo,
+  .secret-memory-dust,
+  .secret-memory-petals {
+    opacity: 0.8;
+  }
+
+  .secret-arcana-card[data-secret-id='parents'] .secret-arcana-art-glaze,
+  .secret-arcana-card[data-secret-id='parents']::before,
+  .secret-arcana-card[data-secret-id='parents']::after {
+    animation: none;
+  }
+
+  .secret-parents-window,
+  .secret-parents-family,
+  .secret-parents-petals {
+    opacity: 0.9;
+  }
+
+  .secret-lesson-ripples span,
+  .secret-lesson-book-glow,
+  .secret-lesson-symbols,
+  .secret-lesson-stardust,
+  .secret-growth-roots,
+  .secret-growth-flowers,
+  .secret-growth-dust,
+  .secret-growth-butterflies,
+  .secret-growth-sunlight,
+  .secret-growth-reveal-seed span,
+  .secret-reveal-overlay[data-secret-card='growth'] .secret-reveal-card-flip,
+  .secret-reveal-overlay[data-secret-card='lesson'] .secret-reveal-card-flip,
+  .secret-arcana-card[data-secret-id='lesson'] .secret-arcana-art-glaze,
+  .secret-arcana-card[data-secret-id='lesson']::before,
+  .secret-arcana-card[data-secret-id='lesson']::after {
+    animation: none;
+  }
+
+  .secret-lesson-book-glow,
+  .secret-lesson-symbols,
+  .secret-lesson-stardust {
+    opacity: 0.82;
+  }
+
+  .secret-growth-roots,
+  .secret-growth-flowers,
+  .secret-growth-dust,
+  .secret-growth-butterflies,
+  .secret-growth-sunlight {
+    opacity: 0.82;
+  }
+
+  .secret-growth-reveal-seed {
+    display: none;
+  }
+
+  .secret-arcana-card[data-secret-id='growth'] .secret-arcana-art-glaze,
+  .secret-arcana-card[data-secret-id='growth']::before,
+  .secret-arcana-card[data-secret-id='growth']::after {
+    animation: none;
+  }
+}
+
+.secret-reveal-overlay[data-secret-card='bias'] .secret-reveal-backdrop {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(230, 208, 154, 0.12), transparent 38%),
+    rgba(8, 13, 22, 0.92);
+}
+
+.secret-reveal-overlay[data-secret-card='bias'] .secret-reveal-light {
+  background: radial-gradient(circle, rgba(230, 208, 154, 0.38), rgba(230, 208, 154, 0.08) 42%, transparent 70%);
+  filter: blur(2px);
+  animation-duration: 2200ms;
+}
+
+.secret-bias-reveal-flip {
+  position: relative;
+  width: min(16rem, calc(100vw - 32px));
+  aspect-ratio: 3 / 4;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transition: transform 2200ms cubic-bezier(.4, 0, .2, 1);
+  transform: rotateY(0deg);
+}
+
+.secret-bias-reveal-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.secret-bias-reveal-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.secret-bias-reveal-back {
+  border: 2px solid #4f5f72;
+  background: #101827;
+  transform: rotateY(0deg);
+}
+
+.secret-bias-reveal-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.secret-bias-reveal-back-fallback {
+  width: 100%;
+  height: 100%;
+  border: 5px solid #a69ac0;
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.18), transparent 30%),
+    linear-gradient(135deg, #d4c8e8, #a99bc5 48%, #e9dfe9);
+}
+
+.secret-bias-reveal-front {
+  transform: rotateY(180deg);
+}
+
+.secret-reveal-overlay[data-secret-card='bias'][data-phase='summoning'] .secret-bias-reveal-front {
+  visibility: hidden;
+}
+
+.secret-reveal-overlay[data-secret-card='bias'][data-phase='summoning'] .secret-bias-reveal-back {
+  visibility: visible;
+}
+
+.secret-bias-reveal-front .secret-arcana-card {
+  width: 100%;
+  height: 100%;
+}
+
+.secret-bias-explore-panel {
+  position: absolute;
+  z-index: 9;
+  inset: 76px 16px 24px;
+  overflow-y: auto;
+  margin: auto;
+  max-width: 360px;
+  height: fit-content;
+  max-height: calc(100% - 100px);
+  border: 1px solid rgba(230, 208, 154, 0.58);
+  border-radius: 1.25rem;
+  background: rgba(16, 24, 39, 0.96);
+  padding: 18px;
+  color: #f1ead6;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(5, 8, 14, 0.46);
+}
+
+.secret-bias-explore-panel h2 {
+  margin: 8px 0 2px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+}
+
+.secret-bias-explore-panel p {
+  margin: 4px 0 10px;
+  color: #e6d09a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.secret-bias-explore-panel .secret-reveal-meaning {
+  color: #d8e0c8;
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+
+.secret-bias-explore-panel blockquote {
+  margin: 0;
+  white-space: pre-line;
+  color: #eee9db;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.bias-theme-player {
+  position: absolute;
+  z-index: 14;
+  right: 12px;
+  bottom: max(86px, calc(env(safe-area-inset-bottom) + 86px));
+  left: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 72px;
+  align-items: center;
+  gap: 8px;
+  max-width: 420px;
+  min-height: 64px;
+  margin: 0 auto;
+  border: 1px solid rgba(230, 208, 154, 0.62);
+  border-radius: 18px;
+  background: rgba(10, 16, 27, 0.96);
+  box-shadow: 0 10px 28px rgba(5, 8, 14, 0.38);
+  padding: 8px 10px;
+  color: #f1ead6;
+}
+
+.bias-theme-player-copy {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.bias-theme-player-copy div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.bias-theme-player-copy strong,
+.bias-theme-player-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bias-theme-player-copy strong {
+  color: #e6d09a;
+  font-family: Georgia, serif;
+  font-size: 11px;
+}
+
+.bias-theme-player-copy small {
+  color: #aab8c6;
+  font-size: 9px;
+}
+
+.bias-theme-note {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border: 1px solid #a98d55;
+  border-radius: 50%;
+  color: #e6d09a;
+  font-size: 17px;
+}
+
+.bias-theme-player button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d7be7c;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e6d09a, #9f8050);
+  color: #101827;
+  font-weight: 900;
+}
+
+.bias-theme-player input {
+  width: 72px;
+  accent-color: #e6d09a;
+}
+
+@keyframes secretBiasText {
+  from { opacity: 0; transform: scale(.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes secretBiasChampagne {
+  0% { left: -25%; opacity: 0; }
+  24% { opacity: 0.72; }
+  70% { left: 110%; opacity: 0.42; }
+  100% { left: 110%; opacity: 0; }
+}
+
+@media (max-width: 430px) {
+  .secret-bias-reveal-flip {
+    width: min(14rem, calc(100vw - 48px));
+  }
+
+  .secret-bias-explore-panel {
+    inset: 64px 12px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secret-bias-reveal-flip {
+    transition: none;
+  }
+
+  .secret-bias-reveal-flip.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .secret-bias-front::after,
+  .secret-bias-front span {
+    animation: none;
   }
 }

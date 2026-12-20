@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Mail, MailOpen } from 'lucide-react';
 import { WALL_SECTION_MAP } from '../data/chapters';
 import { RUSH_LETTER_CONTENT } from '../data/letter';
@@ -15,6 +15,9 @@ type EnvelopePhase = 'closed' | 'opening' | 'open';
 
 export function LetterView() {
   const [phase, setPhase] = useState<EnvelopePhase>('closed');
+  const openButtonRef = useRef<HTMLButtonElement | null>(null);
+  const letterStartRef = useRef<HTMLParagraphElement | null>(null);
+  const previousPhaseRef = useRef<EnvelopePhase>('closed');
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -24,6 +27,15 @@ export function LetterView() {
       }
     };
   }, []);
+
+  useLayoutEffect(() => {
+    if (phase === 'open' && previousPhaseRef.current === 'opening') {
+      letterStartRef.current?.focus();
+    } else if (phase === 'closed' && previousPhaseRef.current === 'open') {
+      openButtonRef.current?.focus();
+    }
+    previousPhaseRef.current = phase;
+  }, [phase]);
 
   const handleOpenEnvelope = () => {
     if (phase !== 'closed') {
@@ -115,6 +127,7 @@ export function LetterView() {
           </div>
 
           <button
+            ref={openButtonRef}
             type="button"
             onClick={handleOpenEnvelope}
             disabled={phase === 'opening'}
@@ -147,13 +160,20 @@ export function LetterView() {
           </div>
 
           <div className="mt-3 ruled-notebook">
-            <h3 className="mb-[32px] font-display text-xl font-extrabold leading-[32px] text-ink">
-              {RUSH_LETTER_CONTENT.salutation}
-            </h3>
+            {RUSH_LETTER_CONTENT.salutation && (
+              <h3 className="mb-[32px] font-display text-xl font-extrabold leading-[32px] text-ink">
+                {RUSH_LETTER_CONTENT.salutation}
+              </h3>
+            )}
 
             <div className="space-y-[32px] text-sm font-medium text-ink-soft">
               {RUSH_LETTER_CONTENT.paragraphs.map((paragraph, index) => (
-                <p key={index} className="leading-[32px]">
+                <p
+                  key={index}
+                  ref={index === 0 ? letterStartRef : undefined}
+                  tabIndex={index === 0 ? -1 : undefined}
+                  className="leading-[32px]"
+                >
                   {paragraph}
                 </p>
               ))}
