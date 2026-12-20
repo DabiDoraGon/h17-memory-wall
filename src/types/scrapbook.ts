@@ -58,9 +58,10 @@ export type TarotSpreadMode = 1 | 2 | 3;
 export type TarotOrientation = 'upright' | 'reversed';
 
 export interface TarotInterpretation {
+  nameEn: string;
   meaning: string;
   teacherMessage: string;
-  complete: false;
+  complete: true;
 }
 
 export interface TarotCard {

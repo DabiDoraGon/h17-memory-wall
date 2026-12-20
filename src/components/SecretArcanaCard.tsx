@@ -151,7 +151,10 @@ export function SecretArcanaCard({
     >
       {cardId === 'bias' ? (
         <div className="secret-bias-front" aria-label="I LOVE H17">
-          <span>I LOVE H17</span>
+          <span>
+            <span className="secret-bias-line">I LOVE</span>
+            <strong className="secret-bias-emphasis">H17</strong>
+          </span>
         </div>
       ) : (
         <>

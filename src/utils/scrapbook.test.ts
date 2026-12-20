@@ -9,6 +9,7 @@ import {
   TAROT_VISUAL_EFFECTS,
 } from '../data/majorArcanaVisualEffects';
 import { getSecretArcanaDesign, SECRET_ARCANA_DESIGNS } from '../data/secretArcana';
+import { SECRET_ARCANA_READINGS } from '../data/secretArcanaReadings';
 import { TAROT_CARDS, TAROT_DECK_SPECS } from '../data/tarot';
 import { MajorArcanaArtwork } from '../components/MajorArcanaArtwork';
 import { SecretArcanaCard } from '../components/SecretArcanaCard';
@@ -36,6 +37,7 @@ import {
 } from './tarot';
 import { clampNumber, formatDuration } from './time';
 import { isSafeGoogleFormsUrl } from './voices';
+import { drawSecretArcana } from './secretArcana';
 
 test('Memory Wall preserves all 7 Vietnamese sections in the requested vertical flow', () => {
   assert.deepEqual(
@@ -92,14 +94,14 @@ test('memory filtering, collection counts, and wrapped lightbox stepping work ac
   assert.equal(stepWrappedIndex(0, 1, 0), -1);
 });
 
-test('Tarot deck has 78 unique cards, 22 Major, 56 Minor, and 156 pending interpretations', () => {
+test('Tarot deck has 78 unique cards, 22 Major, 56 Minor, and 156 complete interpretations', () => {
   assert.equal(TAROT_CARDS.length, 78);
   assert.equal(new Set(TAROT_CARDS.map((card) => card.id)).size, 78);
   assert.equal(TAROT_DECK_SPECS.majorArcana + TAROT_DECK_SPECS.minorArcana, 78);
   assert.equal(TAROT_DECK_SPECS.majorArcana, 22);
   assert.equal(TAROT_DECK_SPECS.minorArcana, 56);
   assert.equal(TAROT_DECK_SPECS.totalInterpretations, 156);
-  assert.equal(TAROT_DECK_SPECS.completedInterpretations, 0);
+  assert.equal(TAROT_DECK_SPECS.completedInterpretations, 156);
 
   const suitCounts = new Map<string, number>();
   for (const card of TAROT_CARDS.filter((item) => item.arcana === 'minor')) {
@@ -107,11 +109,31 @@ test('Tarot deck has 78 unique cards, 22 Major, 56 Minor, and 156 pending interp
   }
   assert.deepEqual([...suitCounts.values()], [14, 14, 14, 14]);
   for (const card of TAROT_CARDS) {
-    assert.equal(card.upright.complete, false);
-    assert.equal(card.reversed.complete, false);
+    assert.equal(card.upright.complete, true);
+    assert.equal(card.reversed.complete, true);
+    assert.equal(card.upright.nameEn, card.nameEn);
+    assert.equal(card.reversed.nameEn, card.nameEn);
+    assert.notEqual(card.upright.meaning, card.reversed.meaning);
+    assert.notEqual(card.upright.teacherMessage, card.reversed.teacherMessage);
+    assert.ok(card.upright.meaning.length > 0);
+    assert.ok(card.reversed.meaning.length > 0);
+    assert.ok(card.upright.teacherMessage.length > 0);
+    assert.ok(card.reversed.teacherMessage.length > 0);
+    assert.ok(!card.upright.meaning.includes('chờ chủ dự án'));
+    assert.ok(!card.reversed.meaning.includes('chờ chủ dự án'));
     assert.ok(card.nameEn.length > 0);
     assert.ok(card.nameVi.length > 0);
   }
+  const allMessages = TAROT_CARDS.flatMap((card) => [
+    card.upright.teacherMessage,
+    card.reversed.teacherMessage,
+  ]);
+  assert.equal(new Set(allMessages).size, 156);
+  const allMeanings = TAROT_CARDS.flatMap((card) => [
+    card.upright.meaning,
+    card.reversed.meaning,
+  ]);
+  assert.equal(new Set(allMeanings).size, 156);
 });
 
 test('Minor Arcana artwork covers all 56 unique cards and 14 ranks per suit', () => {
@@ -220,6 +242,31 @@ test('Secret Arcana designs stay outside the standard deck and share one readabl
   assert.equal(getSecretArcanaDesign('bias').subtitle, 'A LITTLE EXCEPTION.');
   assert.equal(getSecretArcanaDesign('bias').message, 'I LOVE H17');
   assert.equal(getSecretArcanaDesign('bias').revealProbability, 0.00001);
+  assert.deepEqual(
+    Object.fromEntries(
+      Object.entries(SECRET_ARCANA_DESIGNS).map(([id, design]) => [id, design.revealProbability]),
+    ),
+    {
+      teacher: 0.01,
+      student: 0.01,
+      memories: 0.001,
+      parents: 0.001,
+      lesson: 0.001,
+      growth: 0.001,
+      bias: 0.00001,
+    },
+  );
+  assert.equal(
+    Number(
+      Object.values(SECRET_ARCANA_DESIGNS)
+        .reduce((total, design) => total + design.revealProbability, 0)
+        .toFixed(5),
+    ),
+    0.02401,
+  );
+  assert.ok(Object.values(SECRET_ARCANA_READINGS).every(
+    (reading) => reading.meaning.length > 0 && reading.teacherMessage.length > 0,
+  ));
   assert.ok(TAROT_CARDS.every((card) => !card.id.startsWith('secret-')));
   assert.equal(markup.match(/class="secret-arcana-card/g)?.length, 7);
   assert.equal(markup.match(/class="secret-arcana-frame"/g)?.length, 7);
@@ -356,6 +403,8 @@ test('THE BIAS has only H17 face, Tarot back, Y-axis reveal and no orientation',
 
   assert.ok(markup.includes('H17'));
   assert.ok(markup.includes('I LOVE H17'));
+  assert.ok(markup.includes('class="secret-bias-line">I LOVE</span>'));
+  assert.ok(markup.includes('class="secret-bias-emphasis">H17</strong>'));
   assert.ok(markup.includes('THE BIAS'));
   assert.equal(getSecretArcanaDesign('bias').subtitle, 'A LITTLE EXCEPTION.');
   assert.ok(markup.includes('secret-bias-reveal-flip'));
@@ -387,6 +436,10 @@ test('Tarot supports 1-, 2-, and 3-card draws without physical duplicates', () =
 
   const shuffled = shuffleDeckSlots(TAROT_CARDS, () => 0.25);
   assert.equal(shuffled.length, 78);
+  assert.notDeepEqual(
+    shuffled.map((card) => card.id),
+    TAROT_CARDS.map((card) => card.id),
+  );
   assert.deepEqual(
     shuffled.map((card) => card.id).sort(),
     TAROT_CARDS.map((card) => card.id).sort(),
@@ -399,21 +452,57 @@ test('Tarot draws choose each orientation independently at the 50% boundary', ()
 
   assert.deepEqual(
     drawTarotCards(TAROT_CARDS, 1, () => 0.499),
-    [{ cardId: TAROT_CARDS[0].id, orientation: 'upright' }],
+    [{ cardId: TAROT_CARDS[38].id, orientation: 'upright' }],
   );
   assert.deepEqual(
     drawTarotCards(TAROT_CARDS, 1, () => 0.5),
-    [{ cardId: TAROT_CARDS[0].id, orientation: 'reversed' }],
+    [{ cardId: TAROT_CARDS[39].id, orientation: 'reversed' }],
   );
 
-  const twoCardValues = [0.2, 0.8];
+  const twoCardValues = [0, 0, 0.2, 0.8];
   const twoCardDraw = drawTarotCards(TAROT_CARDS, 2, () => twoCardValues.shift() ?? 0);
   assert.deepEqual(twoCardDraw.map((card) => card.orientation), ['upright', 'reversed']);
+  assert.deepEqual(twoCardDraw.map((card) => card.cardId), ['major-0', 'major-1']);
 
-  const threeCardValues = [0.8, 0.1, 0.9];
+  const threeCardValues = [0, 0, 0, 0.8, 0.1, 0.9];
   const threeCardDraw = drawTarotCards(TAROT_CARDS, 3, () => threeCardValues.shift() ?? 0);
   assert.deepEqual(threeCardDraw.map((card) => card.orientation), ['reversed', 'upright', 'reversed']);
   assert.equal(new Set(threeCardDraw.map((card) => card.cardId)).size, 3);
+  assert.deepEqual(threeCardDraw.map((card) => card.cardId), ['major-0', 'major-1', 'major-2']);
+});
+
+test('Tarot drawing samples from the full deck without mutating it', () => {
+  const originalOrder = TAROT_CARDS.map((card) => card.id);
+  const values = [0.99, 0.5];
+  const draw = drawTarotCards(TAROT_CARDS, 1, () => values.shift() ?? 0);
+
+  assert.equal(draw[0]?.cardId, TAROT_CARDS[77].id);
+  assert.deepEqual(TAROT_CARDS.map((card) => card.id), originalOrder);
+  assert.equal(new Set(draw.map((card) => card.cardId)).size, draw.length);
+});
+
+test('Secret Arcana probability intervals use one independent random sample with exact boundaries', () => {
+  const cases: Array<[number, string | null]> = [
+    [0, 'teacher'],
+    [0.009999, 'teacher'],
+    [0.01, 'student'],
+    [0.02, 'memories'],
+    [0.021, 'parents'],
+    [0.022, 'lesson'],
+    [0.023, 'growth'],
+    [0.024, 'bias'],
+    [0.02401, null],
+    [0.999999, null],
+  ];
+
+  for (const [value, expected] of cases) {
+    let calls = 0;
+    assert.equal(drawSecretArcana(() => {
+      calls += 1;
+      return value;
+    }), expected, `value ${value}`);
+    assert.equal(calls, 1, `value ${value} should use one sample`);
+  }
 });
 
 test('Tarot orientation distribution stays balanced over many deterministic draws', () => {

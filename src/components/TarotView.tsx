@@ -15,16 +15,24 @@ import { drawTarotCards, getTarotOrientationLabel, shuffleDeckSlots } from '../u
 import { WashiTape } from './ScrapbookOrnaments';
 import { WallSectionHeader } from './WallSectionHeader';
 import { SecretRevealOverlay } from './SecretRevealOverlay';
+import { SecretArcanaCard } from './SecretArcanaCard';
+import { getSecretArcanaDesign } from '../data/secretArcana';
+import { SECRET_ARCANA_READINGS } from '../data/secretArcanaReadings';
 import type { SecretArcanaId, SecretArcanaOrientation } from '../types/secretArcana';
+import { drawSecretArcana } from '../utils/secretArcana';
 
 const CARD_BY_ID = new Map(TAROT_CARDS.map((card) => [card.id, card]));
 const SPREAD_MODES: readonly TarotSpreadMode[] = [1, 2, 3];
 const VISIBLE_STACK_CARDS = 5;
-const SECRET_MEMORIES_CARD_ID = 'secret-memories';
-const SECRET_PARENTS_CARD_ID = 'secret-parents';
-const SECRET_LESSON_CARD_ID = 'secret-lesson';
-const SECRET_GROWTH_CARD_ID = 'secret-growth';
-const SECRET_BIAS_CARD_ID = 'secret-bias';
+
+function getSecretDraw(): { cardId: SecretArcanaId; orientation: SecretArcanaOrientation } | null {
+  const cardId = drawSecretArcana();
+  if (!cardId) {
+    return null;
+  }
+  const orientation = cardId === 'bias' || Math.random() < 0.5 ? 'upright' : 'reversed';
+  return { cardId, orientation };
+}
 
 function TheStarIllustration({ reversed }: { reversed: boolean }) {
   return (
@@ -90,6 +98,10 @@ export function TarotView() {
   const [selectedCards, setSelectedCards] = useState<TarotSelectedCard[]>([]);
   const [revealedCount, setRevealedCount] = useState(0);
   const [shuffleVersion, setShuffleVersion] = useState(0);
+  const [secretCard, setSecretCard] = useState<{
+    cardId: SecretArcanaId;
+    orientation: SecretArcanaOrientation;
+  } | null>(null);
   const [secretReveal, setSecretReveal] = useState<{
     cardId: SecretArcanaId;
     orientation: SecretArcanaOrientation;
@@ -133,6 +145,7 @@ export function TarotView() {
   const handleShuffle = () => {
     clearRevealTimers();
     setSecretReveal(null);
+    setSecretCard(null);
     setDeckOrder(shuffleDeckSlots(TAROT_CARDS));
     setSelectedCards([]);
     setRevealedCount(0);
@@ -144,42 +157,12 @@ export function TarotView() {
       return;
     }
     const drawnCards = drawTarotCards(deckOrder, spreadMode);
-    const memoriesDraw = drawnCards.find(
-      (selected) => selected.cardId === SECRET_MEMORIES_CARD_ID,
-    );
-    if (memoriesDraw) {
-      setSecretReveal({ cardId: 'memories', orientation: memoriesDraw.orientation });
-    } else {
-      const parentsDraw = drawnCards.find(
-        (selected) => selected.cardId === SECRET_PARENTS_CARD_ID,
-      );
-      if (parentsDraw) {
-        setSecretReveal({ cardId: 'parents', orientation: parentsDraw.orientation });
-      } else {
-        const lessonDraw = drawnCards.find(
-          (selected) => selected.cardId === SECRET_LESSON_CARD_ID,
-        );
-        if (lessonDraw) {
-          setSecretReveal({ cardId: 'lesson', orientation: lessonDraw.orientation });
-        } else {
-          const growthDraw = drawnCards.find(
-            (selected) => selected.cardId === SECRET_GROWTH_CARD_ID,
-          );
-          if (growthDraw) {
-            setSecretReveal({ cardId: 'growth', orientation: growthDraw.orientation });
-          } else {
-            const biasDraw = drawnCards.find(
-              (selected) => selected.cardId === SECRET_BIAS_CARD_ID,
-            );
-            if (biasDraw) {
-              setSecretReveal({ cardId: 'bias', orientation: 'upright' });
-            }
-          }
-        }
-      }
-    }
+    const secretDraw = getSecretDraw();
+    setSecretCard(secretDraw);
+    setSecretReveal(secretDraw);
     setSelectedCards(drawnCards);
-    setDeckOrder((current) => current.slice(spreadMode));
+    const drawnIds = new Set(drawnCards.map((card) => card.cardId));
+    setDeckOrder((current) => current.filter((card) => !drawnIds.has(card.id)));
     queueCardReveals(drawnCards.length);
   };
 
@@ -188,41 +171,11 @@ export function TarotView() {
     setSecretReveal(null);
     const shuffledDeck = shuffleDeckSlots(TAROT_CARDS);
     const drawnCards = drawTarotCards(shuffledDeck, spreadMode);
-    const memoriesDraw = drawnCards.find(
-      (selected) => selected.cardId === SECRET_MEMORIES_CARD_ID,
-    );
-    if (memoriesDraw) {
-      setSecretReveal({ cardId: 'memories', orientation: memoriesDraw.orientation });
-    } else {
-      const parentsDraw = drawnCards.find(
-        (selected) => selected.cardId === SECRET_PARENTS_CARD_ID,
-      );
-      if (parentsDraw) {
-        setSecretReveal({ cardId: 'parents', orientation: parentsDraw.orientation });
-      } else {
-        const lessonDraw = drawnCards.find(
-          (selected) => selected.cardId === SECRET_LESSON_CARD_ID,
-        );
-        if (lessonDraw) {
-          setSecretReveal({ cardId: 'lesson', orientation: lessonDraw.orientation });
-        } else {
-          const growthDraw = drawnCards.find(
-            (selected) => selected.cardId === SECRET_GROWTH_CARD_ID,
-          );
-          if (growthDraw) {
-            setSecretReveal({ cardId: 'growth', orientation: growthDraw.orientation });
-          } else {
-            const biasDraw = drawnCards.find(
-              (selected) => selected.cardId === SECRET_BIAS_CARD_ID,
-            );
-            if (biasDraw) {
-              setSecretReveal({ cardId: 'bias', orientation: 'upright' });
-            }
-          }
-        }
-      }
-    }
-    setDeckOrder(shuffledDeck.slice(spreadMode));
+    const secretDraw = getSecretDraw();
+    setSecretCard(secretDraw);
+    setSecretReveal(secretDraw);
+    const drawnIds = new Set(drawnCards.map((card) => card.cardId));
+    setDeckOrder(shuffledDeck.filter((card) => !drawnIds.has(card.id)));
     setSelectedCards(drawnCards);
     setShuffleVersion((current) => current + 1);
     queueCardReveals(drawnCards.length);
@@ -270,7 +223,7 @@ export function TarotView() {
             </div>
           ))}
           <div className="rounded-xl border border-lavender-border bg-lavender-board/70 px-3 py-2.5">
-            <p className="text-[11px] font-semibold text-ink-soft">Diễn giải đã duyệt</p>
+            <p className="text-[11px] font-semibold text-ink-soft">Diễn giải hoàn chỉnh</p>
             <p className="mt-0.5 text-sm font-extrabold tabular-nums text-ink">
               {TAROT_DECK_SPECS.completedInterpretations} / {TAROT_DECK_SPECS.totalInterpretations}
             </p>
@@ -530,6 +483,43 @@ export function TarotView() {
             );
           })}
         </div>
+      )}
+      {secretCard && (
+        <article
+          data-testid="tarot-secret-draw"
+          hidden={secretReveal !== null}
+          tabIndex={-1}
+          aria-label={`Lá bí mật ${secretCard.cardId}`}
+          className="mt-5 flex min-w-0 flex-col items-center gap-4 rounded-2xl border-2 border-amber-300 bg-slate-950 p-4 text-center text-amber-50 shadow-lg sm:flex-row sm:text-left"
+        >
+          <div className="w-40 shrink-0">
+            <SecretArcanaCard
+              cardId={secretCard.cardId}
+              orientation={secretCard.orientation}
+            />
+          </div>
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-200">
+              Lá bí mật được rút thêm
+            </p>
+            <h3 className="mt-1 font-display text-lg font-extrabold">
+              {getSecretArcanaDesign(secretCard.cardId).title}
+            </h3>
+            {secretCard.cardId !== 'bias' && (
+              <p className="mt-1 text-xs font-bold tracking-widest text-amber-200">
+                {secretCard.orientation.toUpperCase()}
+              </p>
+            )}
+            <p className="mt-2 text-sm leading-relaxed text-amber-50/90">
+              <span className="font-bold">Ý nghĩa:</span>{' '}
+              {SECRET_ARCANA_READINGS[secretCard.cardId].meaning}
+            </p>
+            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-amber-50/90">
+              <span className="font-bold">Lời nhắn từ thầy:</span>{' '}
+              {SECRET_ARCANA_READINGS[secretCard.cardId].teacherMessage}
+            </p>
+          </div>
+        </article>
       )}
     </section>
     <SecretRevealOverlay

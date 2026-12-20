@@ -47,6 +47,6 @@ export interface SecretArcanaDesign {
   title: string;
   subtitle: string;
   message?: string;
-  revealProbability?: number;
+  revealProbability: number;
   effects: readonly SecretArcanaEffect[];
 }

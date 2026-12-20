@@ -5,6 +5,7 @@ export const SECRET_ARCANA_DESIGNS: Readonly<Record<SecretArcanaId, SecretArcana
     id: 'teacher',
     title: 'THE TEACHER',
     subtitle: 'THE GUIDING LIGHT',
+    revealProbability: 0.01,
     effects: [
       'antique-gold-foil',
       'golden-emboss',
@@ -17,6 +18,7 @@ export const SECRET_ARCANA_DESIGNS: Readonly<Record<SecretArcanaId, SecretArcana
     id: 'student',
     title: 'THE STUDENT',
     subtitle: 'THE ENDLESS JOURNEY',
+    revealProbability: 0.01,
     effects: [
       'iridescent-silver',
       'lavender-foil',
@@ -30,6 +32,7 @@ export const SECRET_ARCANA_DESIGNS: Readonly<Record<SecretArcanaId, SecretArcana
     title: 'THE MEMORIES',
     subtitle: 'THE MOMENTS WE KEEP',
     message: 'Every moment becomes a memory.',
+    revealProbability: 0.001,
     effects: [
       'antique-gold-foil',
       'vintage-paper',
@@ -45,6 +48,7 @@ export const SECRET_ARCANA_DESIGNS: Readonly<Record<SecretArcanaId, SecretArcana
     title: 'THE PARENTS',
     subtitle: 'THE FIRST HOME',
     message: 'A HOME THAT NEVER FORGETS YOU.',
+    revealProbability: 0.001,
     effects: [
       'rose-gold-foil',
       'sage-emboss',

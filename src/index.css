@@ -1209,20 +1209,36 @@
   animation: secretBiasChampagne 2200ms ease-in-out 900ms both;
 }
 
-.secret-bias-front span {
+.secret-bias-front > span {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(24px, 7.2vw, 34px);
-  white-space: nowrap;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1;
+  text-align: center;
   text-shadow:
     0 1px 0 #fff0b7,
     0 3px 5px rgba(3, 7, 12, 0.92),
     0 0 12px rgba(230, 208, 154, 0.24);
   animation: secretBiasText 1500ms ease-out 450ms both;
+}
+
+.secret-bias-line,
+.secret-bias-emphasis {
+  display: block;
+  white-space: nowrap;
+}
+
+.secret-bias-emphasis {
+  color: #fff0b7;
+  font-size: 1.22em;
+  letter-spacing: 0.14em;
 }
 
 .secret-reveal-overlay[data-secret-card='lesson'] .secret-reveal-backdrop {
@@ -1546,6 +1562,7 @@
 .secret-reveal-meaning {
   margin: 8px 0;
   color: #51445d;
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
   font-size: 12px;
   line-height: 1.55;
 }
@@ -1555,7 +1572,7 @@
   border-top: 1px solid rgba(173, 137, 82, 0.45);
   padding-top: 8px;
   color: #645a64;
-  font-family: Georgia, serif;
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
   font-size: 11px;
   font-style: italic;
   line-height: 1.5;
@@ -1932,7 +1949,7 @@
   aspect-ratio: 3 / 4;
   perspective: 1200px;
   transform-style: preserve-3d;
-  transition: transform 2200ms cubic-bezier(.4, 0, .2, 1);
+  transition: transform 2000ms cubic-bezier(.4, 0, .2, 1);
   transform: rotateY(0deg);
 }
 
@@ -2032,7 +2049,7 @@
   margin: 0;
   white-space: pre-line;
   color: #eee9db;
-  font-family: Georgia, serif;
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
   font-size: 11px;
   line-height: 1.5;
 }
