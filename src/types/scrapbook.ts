@@ -53,18 +53,30 @@ export interface LetterContent {
   signaturePlaceholder: string;
 }
 
-export type TarotSpreadMode = 1 | 3;
+export type TarotSpreadMode = 1 | 2 | 3;
 
-export type TarotOrientationPreview = 'upright' | 'reversed';
+export type TarotOrientation = 'upright' | 'reversed';
 
-export interface TarotDeckSlot {
-  id: number;
-  label: string;
+export interface TarotInterpretation {
+  nameEn: string;
+  meaning: string;
+  teacherMessage: string;
+  complete: true;
+}
+
+export interface TarotCard {
+  id: string;
+  nameEn: string;
+  nameVi: string;
+  arcana: 'major' | 'minor';
+  group: string;
+  upright: TarotInterpretation;
+  reversed: TarotInterpretation;
 }
 
 export interface TarotSelectedCard {
-  deckSlotId: number;
-  orientationPreview: TarotOrientationPreview;
+  cardId: string;
+  orientation: TarotOrientation;
 }
 
 export interface VoicesConfig {

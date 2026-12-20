@@ -5,7 +5,8 @@ export const WALL_META = {
   welcomeTitle: 'Chào 10H17!',
   subtitle: 'Tường kỷ niệm của lớp mình',
   className: '10H17',
-  welcomeNote: 'Góc nhỏ để tụi mình ghim ảnh vui, đọc thư, rút bài, nghe nhạc và nhắn lời thương!',
+  welcomeNote:
+    'Góc nhỏ để tụi mình xem lại những kỷ niệm be bé, và cũng là một món quà nhỏ thầy chuẩn bị, mong các bạn sẽ nhận nó nhé!',
 } as const;
 
 export const WALL_SECTIONS: WallSectionMeta[] = [
